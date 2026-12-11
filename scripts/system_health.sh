@@ -39,9 +39,12 @@ run_once() {
   ALERTS=0
   check "CPU usage"    "$(cpu_usage)"  "$CPU_THRESHOLD"  "%"
   check "Memory usage" "$(mem_usage)"  "$MEM_THRESHOLD"  "%"
+
+  # Monitor only Ubuntu root and Windows C: drive.
   while read -r use mount; do
     check "Disk usage on $mount" "${use%\%}" "$DISK_THRESHOLD" "%"
-  done < <(df -P -x tmpfs -x devtmpfs -x overlay | awk 'NR>1 {print $5, $6}')
+  done < <(df -P / /mnt/c | awk 'NR>1 {print $5, $6}')
+
   check "Running processes" "$(proc_count)" "$PROC_THRESHOLD" ""
   log "Summary: $ALERTS alert(s)"
   log "Top 3 CPU processes: $(ps -eo comm,%cpu --sort=-%cpu --no-headers | head -3 | tr '\n' ';')"
