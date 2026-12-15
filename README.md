@@ -243,15 +243,3 @@ Both scripts write their output to log files in the current directory:
 
 - `system_health.log`
 - `app_health.log`
-
-**Note:** The system health monitoring script requires a Linux environment because it uses `/proc/stat`, `free`, and other Linux utilities.
-
-## Screenshots and Evidence
-
-Add screenshots demonstrating:
-
-1. Wisecow application running over HTTPS.
-2. Successful GitHub Actions workflow.
-3. Kubernetes Pods, Ingress and TLS Certificate.
-4. System Health Monitoring script output.
-5. Application Health Checker output.
